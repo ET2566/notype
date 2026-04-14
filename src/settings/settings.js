@@ -1,6 +1,6 @@
 const FIELDS = [
   'sttProvider', 'openaiApiKey', 'groqApiKey',
-  'language', 'outputLanguage', 'shortcut', 'enablePolish', 'polishProvider',
+  'language', 'outputLanguage', 'outputStyle', 'shortcut', 'enablePolish', 'polishProvider',
   'copyToClipboard', 'launchAtStartup',
 ];
 

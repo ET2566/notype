@@ -20,6 +20,9 @@
     });
   }
 
+  // 程式啟動時就先初始化麥克風（不等第一次錄音）
+  initMicrophone().catch(err => console.error('麥克風初始化失敗:', err));
+
   // 開始錄音
   window.recorderBridge.onStartRecording(async () => {
     try {
@@ -42,7 +45,7 @@
         window.recorderBridge.sendAudioData(Array.from(new Uint8Array(buffer)));
       };
 
-      mediaRecorder.start(100); // 每 100ms 收集一次資料
+      mediaRecorder.start(100);
     } catch (err) {
       console.error('錄音啟動失敗:', err);
     }

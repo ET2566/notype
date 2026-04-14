@@ -82,13 +82,21 @@
       <h2>文字整理（Typeless 風格）</h2>
       <div class="form-group checkbox-group">
         <input type="checkbox" id="enablePolish">
-        <label for="enablePolish">啟用 AI 文字整理（移除贅詞、修正文法、整理句子）</label>
+        <label for="enablePolish">啟用 AI 文字整理</label>
       </div>
       <div class="form-group">
         <label for="polishProvider">整理引擎</label>
         <select id="polishProvider">
           <option value="openai">OpenAI GPT</option>
           <option value="groq">Groq</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="outputStyle">輸出風格</label>
+        <select id="outputStyle">
+          <option value="normal">正常版（去贅詞、自然書面語）</option>
+          <option value="condensed">濃縮版（只留核心意思，更簡短）</option>
+          <option value="full">完整版（保留所有細節，只修標點）</option>
         </select>
       </div>
     </section>

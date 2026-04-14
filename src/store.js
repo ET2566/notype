@@ -4,22 +4,25 @@ let store = null;
 
 const defaults = {
   // API 設定
-  sttProvider: 'openai', // 'openai' | 'groq'
+  sttProvider: 'openai',
   openaiApiKey: '',
   groqApiKey: '',
 
   // 語音辨識語言
   language: 'zh-TW',
 
-  // 輸出語言（LLM 整理後的文字語言）
+  // 輸出語言
   outputLanguage: 'zh-TW',
+
+  // 輸出風格
+  outputStyle: 'normal', // 'normal' | 'condensed' | 'full'
 
   // 快捷鍵
   shortcut: 'Alt+Space',
 
   // LLM 潤飾
   enablePolish: true,
-  polishProvider: 'openai', // 'openai' | 'groq'
+  polishProvider: 'openai',
 
   // 其他
   copyToClipboard: false,

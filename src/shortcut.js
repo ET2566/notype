@@ -12,16 +12,13 @@ let recorderWindow = null;
 let isRecording = false;
 let keyPollTimer = null;
 
-// Windows API: GetAsyncKeyState
 const user32 = koffi.load('user32.dll');
 const GetAsyncKeyState = user32.func('short __stdcall GetAsyncKeyState(int vKey)');
 
-// Virtual Key Codes
-const VK_LMENU = 0xA4;  // Left Alt
-const VK_SPACE = 0x20;  // Space
+const VK_LMENU = 0xA4;
+const VK_SPACE = 0x20;
 
 function isKeyDown(vk) {
-  // 高位元組被設定 = 鍵正被按住
   return (GetAsyncKeyState(vk) & 0x8000) !== 0;
 }
 
@@ -53,6 +50,10 @@ function createRecorderWindow() {
 function registerShortcut() {
   globalShortcut.unregisterAll();
 
+  // 程式啟動時就預先建立錄音視窗並初始化麥克風
+  // 這樣第一次按快捷鍵時就不會失敗
+  createRecorderWindow();
+
   const success = globalShortcut.register('Alt+Space', () => {
     if (!isRecording) {
       startRecording();
@@ -78,12 +79,10 @@ function startRecording() {
   win.webContents.send('start-recording');
   console.log('開始錄音');
 
-  // 每 80ms 檢查按鍵是否放開
   keyPollTimer = setInterval(() => {
     const altDown = isKeyDown(VK_LMENU);
     const spaceDown = isKeyDown(VK_SPACE);
 
-    // 只要 Alt 或 Space 其中一個放開，就停止錄音
     if (!altDown || !spaceDown) {
       stopRecordingAndProcess();
     }
@@ -95,7 +94,6 @@ function stopRecordingAndProcess() {
   if (!isRecording) return;
   isRecording = false;
 
-  // 停止輪詢
   if (keyPollTimer) {
     clearInterval(keyPollTimer);
     keyPollTimer = null;
@@ -113,7 +111,6 @@ async function handleAudioData(audioBuffer) {
   try {
     const audioPath = saveAudioBuffer(audioBuffer);
 
-    // STT 辨識
     showOverlay('processing');
     const provider = store.get('sttProvider') || 'openai';
     let rawText;
@@ -133,12 +130,10 @@ async function handleAudioData(audioBuffer) {
       return;
     }
 
-    // LLM 潤飾
     showOverlay('polishing');
     const polishedText = await polishText(rawText);
     console.log('潤飾結果:', polishedText);
 
-    // 輸入文字
     const copyOnly = store.get('copyToClipboard');
     if (copyOnly) {
       copyToClipboard(polishedText);
