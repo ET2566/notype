@@ -1,11 +1,9 @@
-// 設定欄位 ID 對應
 const FIELDS = [
   'sttProvider', 'openaiApiKey', 'groqApiKey',
-  'language', 'shortcut', 'enablePolish', 'polishProvider',
+  'language', 'outputLanguage', 'shortcut', 'enablePolish', 'polishProvider',
   'copyToClipboard', 'launchAtStartup',
 ];
 
-// 載入設定
 async function loadSettings() {
   const settings = await window.noTypeAPI.getSettings();
   for (const id of FIELDS) {
@@ -19,7 +17,6 @@ async function loadSettings() {
   }
 }
 
-// 收集設定
 function collectSettings() {
   const settings = {};
   for (const id of FIELDS) {
@@ -30,7 +27,6 @@ function collectSettings() {
   return settings;
 }
 
-// 儲存設定
 async function saveSettings() {
   const settings = collectSettings();
   await window.noTypeAPI.saveSettings(settings);
@@ -41,7 +37,6 @@ async function saveSettings() {
   setTimeout(() => status.classList.remove('show'), 2000);
 }
 
-// 測試 API Key
 async function testApiKey(provider) {
   const keyField = provider === 'openai' ? 'openaiApiKey' : 'groqApiKey';
   const apiKey = document.getElementById(keyField).value;
@@ -70,7 +65,6 @@ async function testApiKey(provider) {
   setTimeout(() => { btn.textContent = '測試'; btn.className = 'btn-test'; }, 3000);
 }
 
-// 快捷鍵錄製
 function setupShortcutCapture() {
   const input = document.getElementById('shortcut');
   let capturing = false;
@@ -82,9 +76,8 @@ function setupShortcutCapture() {
 
   input.addEventListener('blur', () => {
     capturing = false;
-    // 如果沒有錄到鍵，恢復原值
     if (input.value === '請按下組合鍵...') {
-      loadSettings(); // 重新載入
+      loadSettings();
     }
   });
 
@@ -98,7 +91,6 @@ function setupShortcutCapture() {
     if (e.shiftKey) parts.push('Shift');
     if (e.metaKey) parts.push('Super');
 
-    // 排除單獨的修飾鍵
     const modKeys = ['Control', 'Alt', 'Shift', 'Meta'];
     if (!modKeys.includes(e.key)) {
       parts.push(e.key === ' ' ? 'Space' : e.key);
@@ -109,14 +101,12 @@ function setupShortcutCapture() {
   });
 }
 
-// 初始化
 document.addEventListener('DOMContentLoaded', () => {
   loadSettings();
   setupShortcutCapture();
 
   document.getElementById('saveBtn').addEventListener('click', saveSettings);
 
-  // 測試按鈕
   document.querySelectorAll('.btn-test').forEach((btn) => {
     btn.addEventListener('click', () => testApiKey(btn.dataset.provider));
   });

@@ -8,8 +8,11 @@ const defaults = {
   openaiApiKey: '',
   groqApiKey: '',
 
-  // 語言設定
+  // 語音辨識語言
   language: 'zh-TW',
+
+  // 輸出語言（LLM 整理後的文字語言）
+  outputLanguage: 'zh-TW',
 
   // 快捷鍵
   shortcut: 'Alt+Space',

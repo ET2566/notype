@@ -44,11 +44,11 @@
       </div>
     </section>
 
-    <!-- 語言與快捷鍵 -->
+    <!-- 語言設定 -->
     <section class="card">
-      <h2>一般設定</h2>
+      <h2>語言設定</h2>
       <div class="form-group">
-        <label for="language">辨識語言</label>
+        <label for="language">語音辨識語言（說話的語言）</label>
         <select id="language">
           <option value="zh-TW">繁體中文</option>
           <option value="zh-CN">簡體中文</option>
@@ -58,6 +58,19 @@
         </select>
       </div>
       <div class="form-group">
+        <label for="outputLanguage">輸出語言（整理後的文字語言）</label>
+        <select id="outputLanguage">
+          <option value="zh-TW">繁體中文（預設）</option>
+          <option value="zh-CN">簡體中文</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 快捷鍵 -->
+    <section class="card">
+      <h2>快捷鍵</h2>
+      <div class="form-group">
         <label for="shortcut">錄音快捷鍵</label>
         <input type="text" id="shortcut" readonly placeholder="點擊後按下快捷鍵...">
         <span class="hint">點擊輸入框後，按下想要的組合鍵</span>
@@ -66,13 +79,13 @@
 
     <!-- LLM 潤飾 -->
     <section class="card">
-      <h2>文字潤飾</h2>
+      <h2>文字整理（Typeless 風格）</h2>
       <div class="form-group checkbox-group">
         <input type="checkbox" id="enablePolish">
-        <label for="enablePolish">啟用 AI 文字潤飾（移除贅詞、修正文法）</label>
+        <label for="enablePolish">啟用 AI 文字整理（移除贅詞、修正文法、整理句子）</label>
       </div>
       <div class="form-group">
-        <label for="polishProvider">潤飾引擎</label>
+        <label for="polishProvider">整理引擎</label>
         <select id="polishProvider">
           <option value="openai">OpenAI GPT</option>
           <option value="groq">Groq</option>
